@@ -2,12 +2,14 @@
 
 @theme inline {
   --color-primary: #0e3f7e;
+  --color-primary-hover: #0a3061;
   --color-primary-light: #73b1f2;
   --color-primary-dark: #000000;
   --color-primary-foreground: #ffffff;
   --color-primary-muted: #d9e7f8;
 
   --color-secondary: #1ca34e;
+  --color-secondary-hover: #16853f;
   --color-secondary-foreground: #ffffff;
   --color-secondary-light: #c9f6d9;
   --color-secondary-muted: #e5f6eb;
@@ -95,6 +97,12 @@ a {
 }
 
 @layer base {
+  button,
+  [role="button"],
+  a {
+    cursor: pointer;
+  }
+
   :root {
     --sidebar-background: #ffffff;
     --sidebar-foreground: var(--muted-foreground);

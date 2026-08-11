@@ -8,6 +8,7 @@ import {
   touchConversation,
 } from "./conversationService";
 import { getTemporaryUserId } from "../utils/tempUser";
+import { getTemporaryWorkspaceId } from "../utils/tempWorkspace";
 import type { ChatRequest } from "@/server/schemas/ai/chatRequestSchema";
 
 const DEFAULT_SEARCH_LIMIT = 5;
@@ -30,9 +31,10 @@ export const chatService = async (request: ChatRequest) => {
   } = request;
 
   const userId = getTemporaryUserId();
+  const workspaceId = getTemporaryWorkspaceId();
 
   console.info("Starting AI chat service");
-  console.info(`User query: ${query}`);
+  console.info(`User query: ${query} (workspaceId: ${workspaceId})`);
 
   let conversationId = requestedConversationId;
 
@@ -67,26 +69,19 @@ export const chatService = async (request: ChatRequest) => {
   });
 
   /*
-   * Retrieve relevant knowledge.
-   *
-   * searchKnowledge handles:
-   *
-   * query
-   * ↓
-   * query embedding
-   * ↓
-   * MongoDB Atlas Vector Search
+   * Retrieve relevant knowledge scoped by workspace.
    */
   const knowledgeChunks = await searchKnowledge({
+    workspaceId,
     query,
     limit,
   });
 
-  console.info(`Retrieved ${knowledgeChunks.length} knowledge chunks`);
+  console.info(`Retrieved ${knowledgeChunks.length} knowledge chunks for workspace ${workspaceId}`);
 
   if (knowledgeChunks.length === 0) {
     const answer =
-      "I could not find enough relevant information in the available HRMS knowledge base to answer this question.";
+      "I could not find enough relevant information in the available knowledge base to answer this question.";
 
     await saveConversationMessage({
       conversationId,

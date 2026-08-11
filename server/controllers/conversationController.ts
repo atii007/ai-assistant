@@ -1,15 +1,12 @@
 import { NextResponse } from "next/server";
-
+import databaseConnection from "@/database/connection";
 import { errorResponseSchema } from "../schemas/errorResponseSchema";
-
 import { getTemporaryUserId } from "../utils/tempUser";
-
 import {
   deleteConversation,
   getConversation,
   getUserConversations,
 } from "../services/conversationService";
-
 import {
   conversationDeleteResponseSchema,
   conversationDetailResponseSchema,
@@ -18,6 +15,7 @@ import {
 
 export const getConversationsController = async () => {
   try {
+    await databaseConnection();
     const userId = getTemporaryUserId();
 
     const conversations = await getUserConversations(userId);
@@ -47,6 +45,7 @@ export const getConversationsController = async () => {
 
 export const getConversationController = async (conversationId: string) => {
   try {
+    await databaseConnection();
     const userId = getTemporaryUserId();
 
     const result = await getConversation(conversationId, userId);
@@ -82,6 +81,7 @@ export const getConversationController = async (conversationId: string) => {
 
 export const deleteConversationController = async (conversationId: string) => {
   try {
+    await databaseConnection();
     const userId = getTemporaryUserId();
 
     const result = await deleteConversation(conversationId, userId);

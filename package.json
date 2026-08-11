@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "type-check": "tsc --noEmit -p tsconfig.typecheck.json",
+    "prepare": "husky"
   },
   "dependencies": {
     "@google/genai": "^2.16.0",
@@ -26,6 +28,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.3.0",
+    "husky": "^9.1.7",
     "tailwindcss": "^4",
     "tsx": "^4.23.11",
     "typescript": "^5"

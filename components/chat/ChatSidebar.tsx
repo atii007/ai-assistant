@@ -1,7 +1,14 @@
 import React from "react";
+import Link from "next/link";
 import { Conversation } from "@/types/chatTypes";
 import { ConversationList } from "./ConversationList";
-import { PlusIcon, SparklesIcon, XIcon } from "@/components/ui/icons";
+import {
+  PlusIcon,
+  SparklesIcon,
+  XIcon,
+  BookOpenIcon,
+  MessageSquareIcon,
+} from "@/components/ui/icons";
 
 interface ChatSidebarProps {
   conversations: Conversation[];
@@ -35,10 +42,10 @@ export function ChatSidebar({
           <div>
             <div className="flex items-center gap-1.5">
               <span className="font-bold text-slate-900 text-base tracking-tight">
-                HRMS AI
+                AI Assistant
               </span>
               <span className="text-[10px] font-semibold text-primary bg-surface-soft border border-surface-soft-dark px-1.5 py-0.5 rounded-md uppercase tracking-wider">
-                Assistant
+                Platform
               </span>
             </div>
           </div>
@@ -52,6 +59,24 @@ export function ChatSidebar({
         >
           <XIcon size={18} />
         </button>
+      </div>
+
+      {/* Primary Area Navigation (Chat / Knowledge) */}
+      <div className="p-3 border-b border-slate-100 space-y-1">
+        <Link
+          href="/chat"
+          className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg bg-surface-soft text-primary font-semibold text-xs transition-colors"
+        >
+          <MessageSquareIcon size={16} />
+          <span>Chat Assistant</span>
+        </Link>
+        <Link
+          href="/knowledge"
+          className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 font-semibold text-xs transition-colors"
+        >
+          <BookOpenIcon size={16} />
+          <span>Knowledge Base</span>
+        </Link>
       </div>
 
       {/* New Chat Button */}

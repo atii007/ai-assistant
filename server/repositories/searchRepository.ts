@@ -15,6 +15,7 @@ export interface SearchResult {
 export const searchSimilarKnowledge = async (
   queryEmbedding: number[],
   limit: number,
+  workspaceId?: string,
 ): Promise<SearchResult[]> => {
   const results = await KnowledgeChunk.aggregate([
     {
@@ -24,6 +25,7 @@ export const searchSimilarKnowledge = async (
         queryVector: queryEmbedding,
         numCandidates: Math.max(limit * 10, 50),
         limit,
+        ...(workspaceId ? { filter: { workspaceId: { $eq: workspaceId } } } : {}),
       },
     },
     {

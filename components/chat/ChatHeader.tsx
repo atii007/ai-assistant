@@ -1,5 +1,6 @@
 import React from "react";
-import { MenuIcon, SparklesIcon } from "@/components/ui/icons";
+import Link from "next/link";
+import { MenuIcon, SparklesIcon, BookOpenIcon } from "@/components/ui/icons";
 
 interface ChatHeaderProps {
   onOpenMobileSidebar: () => void;
@@ -23,16 +24,23 @@ export function ChatHeader({ onOpenMobileSidebar }: ChatHeaderProps) {
 
         <div>
           <h1 className="text-sm sm:text-base font-bold text-primary leading-tight">
-            HRMS AI Assistant
+            AI Assistant
           </h1>
           <p className="text-xs text-muted-foreground hidden sm:block">
-            Ask questions about HRMS processes, leave policies, and company handbook
+            Ask questions about your organization's knowledge base
           </p>
         </div>
       </div>
 
       <div className="flex items-center gap-2">
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-secondary-muted text-secondary border border-secondary-light">
+        <Link
+          href="/knowledge"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
+        >
+          <BookOpenIcon size={14} />
+          <span>Knowledge</span>
+        </Link>
+        <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-secondary-muted text-secondary border border-secondary-light">
           <span className="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
           <span>Knowledge Assistant</span>
         </span>

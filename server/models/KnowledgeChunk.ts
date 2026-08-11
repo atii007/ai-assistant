@@ -3,13 +3,16 @@ import mongoose, { Model, Schema } from "mongoose";
 export interface IKnowledgeChunk extends Document {
   _id: mongoose.Types.ObjectId;
   documentId: string;
-  sourceType: "hrms_documentation" | "employee_handbook";
+  workspaceId: string;
+  sourceType: string;
   title: string;
   content: string;
   section: string;
   subsection?: string;
   chunkIndex: number;
   embedding?: number[];
+  createdAt?: Date;
+  updatedAt?: Date;
 }
 
 const KnowledgeChunkSchema = new Schema<IKnowledgeChunk>(
@@ -20,9 +23,15 @@ const KnowledgeChunkSchema = new Schema<IKnowledgeChunk>(
       index: true,
     },
 
+    workspaceId: {
+      type: String,
+      required: true,
+      default: "workspace-default-001",
+      index: true,
+    },
+
     sourceType: {
       type: String,
-      enum: ["hrms_documentation", "employee_handbook"],
       required: true,
       index: true,
     },
