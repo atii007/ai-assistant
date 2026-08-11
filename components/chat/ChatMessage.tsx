@@ -55,7 +55,7 @@ export function ChatMessage({ message }: ChatMessageProps) {
       <div className="flex-1 min-w-0">
         <div className="flex items-center justify-between gap-2 mb-1">
           <span className="text-xs font-semibold text-primary-dark tracking-tight">
-            HRMS AI Assistant
+            AI Assistant
           </span>
 
           <button

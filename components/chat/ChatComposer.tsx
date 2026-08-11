@@ -59,7 +59,7 @@ export function ChatComposer({
             onChange={(e) => onChange(e.target.value)}
             onKeyDown={handleKeyDown}
             disabled={isLoading}
-            placeholder="Ask anything about HRMS..."
+            placeholder="Ask anything from your organization's knowledge base..."
             className="flex-1 bg-transparent text-sm text-slate-800 placeholder-slate-400 border-none outline-hidden resize-none px-2 py-1.5 min-h-[40px] max-h-40 leading-relaxed font-sans"
             aria-label="Message composer"
           />
@@ -78,7 +78,7 @@ export function ChatComposer({
           </button>
         </form>
         <p className="text-[11px] text-center text-muted-foreground mt-2">
-          HRMS AI Assistant provides instant policy guidance based on official company documentation.
+          AI Assistant provides instant grounded answers.
         </p>
       </div>
     </div>

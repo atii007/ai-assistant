@@ -2,9 +2,9 @@ import { Metadata } from "next";
 import { ChatLayout } from "@/components/chat/ChatLayout";
 
 export const metadata: Metadata = {
-  title: "HRMS AI Assistant | Knowledge & Policy Assistant",
+  title: "AI Assistant | Universal Knowledge & Policy Assistant",
   description:
-    "Ask questions about HRMS processes, leave policies, attendance, and employee handbook.",
+    "Instant, grounded answers across IT docs, car dealership specs, company SOPs, HR policies, and technical handbooks.",
 };
 
 export default function ChatPage() {

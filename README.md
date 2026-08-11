@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Universal AI Assistant — Knowledge & Intelligence Assistant
 
-## Getting Started
+The **Universal AI Assistant** is an enterprise-grade, RAG-powered (Retrieval-Augmented Generation) knowledge platform. It allows any organization — including **IT software companies, car dealerships, healthcare institutions, retail brands, corporate operations, and HR teams** — to transform static manuals and documentation into an interactive, zero-hallucination conversational assistant.
 
-First, run the development server:
+---
+
+## 🌟 Key Features
+
+- **100% Grounded Answers:** Strictly derived from uploaded company documents with zero guesswork.
+- **Universal Multi-Industry Support:** Pre-configured for IT technical docs, automotive dealership specs, corporate SOPs, and handbooks.
+- **Full Source Attribution:** Clickable source cards displaying document titles, section headings, confidence scores, and raw snippets.
+- **Smart Document Ingestion:** Drag-and-Drop support for PDF, Markdown, and TXT files with automated header/footer cleanup.
+- **Multi-Session Chat:** Thread navigation, auto-generated titles, and context memory across up to 20 conversation turns.
+- **Workspace Data Isolation:** Multi-tenant vector search indexing via MongoDB Atlas.
+
+---
+
+## 🚀 Technical Stack
+
+- **Framework:** Next.js 16 (App Router), React 19, TypeScript
+- **Styling:** Vanilla CSS & Tailwind CSS
+- **Database:** MongoDB Atlas (Mongoose ODM + `$vectorSearch`)
+- **AI Models:** Google Gemini (`gemini-3.6-flash` for LLM, `gemini-embedding-2` for 768-dim embeddings)
+
+---
+
+## 💻 Getting Started
+
+First, set up your `.env.local` environment variables:
+
+```env
+MONGODB_URI=mongodb+srv://...
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+Run the development server:
 
 ```bash
 npm run dev
 # or
 yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📄 Documentation
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+For full product architecture, use cases, and RAG pipeline details, see [PRODUCT_DOCUMENTATION.md](PRODUCT_DOCUMENTATION.md).

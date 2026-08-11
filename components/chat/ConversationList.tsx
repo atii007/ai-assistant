@@ -44,7 +44,7 @@ export function ConversationList({
         </div>
         <p className="text-xs font-semibold text-slate-700">No conversations yet</p>
         <p className="text-[11px] text-slate-500 mt-1 max-w-[200px] leading-relaxed">
-          Start a new conversation with the HRMS AI Assistant.
+          Start a new conversation with AI Assistant.
         </p>
         <button
           onClick={onNewChat}
