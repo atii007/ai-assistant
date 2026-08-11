@@ -10,8 +10,9 @@ export function SourceCard({ source }: SourceCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
 
   const formatSourceType = (type: string) => {
-    if (type === "employee_handbook") return "Employee Handbook";
-    if (type === "hrms_documentation") return "HRMS Documentation";
+    if (type === "employee_handbook") return "Company Handbook";
+    if (type === "hrms_documentation") return "Knowledge Base";
+    if (type === "user_upload") return "Uploaded Document";
     return type
       .replace(/_/g, " ")
       .replace(/\b\w/g, (c) => c.toUpperCase());

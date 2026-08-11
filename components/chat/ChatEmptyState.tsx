@@ -7,24 +7,24 @@ interface ChatEmptyStateProps {
 
 const SUGGESTED_PROMPTS = [
   {
-    title: "Annual Leave Entitlement",
-    query: "How many annual leaves do I get?",
-    category: "Leave Policy",
+    title: "Vehicle Warranty & Specs",
+    query: "What is covered under the 5-year powertrain warranty?",
+    category: "Automotive / Dealership",
   },
   {
-    title: "Apply for Leave",
-    query: "How do I apply for leave?",
-    category: "HRMS Workflow",
+    title: "Dev Setup & Tech Stack",
+    query: "How do I configure local development and environment variables?",
+    category: "IT & Software",
   },
   {
-    title: "Sick Leave Rules",
-    query: "What is the sick leave policy?",
-    category: "Handbook",
+    title: "Company Leave Policy",
+    query: "What is the annual leave and sick leave policy?",
+    category: "Corporate & HR",
   },
   {
-    title: "Attendance Record",
-    query: "Where can I view my attendance?",
-    category: "Attendance",
+    title: "Customer Refund SOP",
+    query: "What is the standard procedure for processing customer refunds?",
+    category: "Support & Operations",
   },
 ];
 
@@ -36,11 +36,11 @@ export function ChatEmptyState({ onSelectPrompt }: ChatEmptyStateProps) {
       </div>
 
       <h1 className="text-2xl sm:text-3xl font-bold text-primary-dark tracking-tight">
-        How can I help you?
+        How can AI Assistant help you today?
       </h1>
 
       <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-md leading-relaxed">
-        Ask me about HRMS processes, leave policies, attendance, or the employee handbook.
+        Ask questions across your organization&apos;s technical docs, car dealership manuals, corporate SOPs, and policy handbooks.
       </p>
 
       <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 w-full text-left">
