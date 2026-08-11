@@ -53,7 +53,6 @@ export default function KnowledgePage() {
   } | null>(null);
 
   const fetchDocuments = useCallback(async () => {
-    setIsLoading(true);
     try {
       const res = await fetch("/api/knowledge/documents");
       const data = await res.json();
@@ -69,10 +68,28 @@ export default function KnowledgePage() {
   }, []);
 
   useEffect(() => {
-    fetchDocuments();
-  }, [fetchDocuments]);
+    let isMounted = true;
 
-  console.log("documents", documents);
+    fetch("/api/knowledge/documents")
+      .then((res) => res.json())
+      .then((data) => {
+        if (isMounted && data.success) {
+          setDocuments(data.documents || []);
+        }
+      })
+      .catch((err) => {
+        console.error("Failed to load documents:", err);
+      })
+      .finally(() => {
+        if (isMounted) {
+          setIsLoading(false);
+        }
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const showToast = (type: "success" | "error", message: string) => {
     setNotification({ type, message });
@@ -264,7 +281,7 @@ export default function KnowledgePage() {
           </div>
         ) : filteredDocs.length === 0 ? (
           <div className="bg-white rounded-theme border border-slate-200 p-12 text-center text-slate-500 text-xs shadow-xs">
-            No documents found matching "{searchQuery}".
+            No documents found matching &quot;{searchQuery}&quot;.
           </div>
         ) : (
           /* Documents Table */

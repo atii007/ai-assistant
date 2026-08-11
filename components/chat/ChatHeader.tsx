@@ -27,7 +27,7 @@ export function ChatHeader({ onOpenMobileSidebar }: ChatHeaderProps) {
             AI Assistant
           </h1>
           <p className="text-xs text-muted-foreground hidden sm:block">
-            Ask questions about your organization's knowledge base
+            Ask questions about your organization&apos;s knowledge base
           </p>
         </div>
       </div>

@@ -202,14 +202,11 @@ const parsePdfContent = async (
       }
     };
 
-    let foundFirstSection = false;
-
     for (const line of lines) {
       if (isSubsection(line)) {
         flush();
         currentSubsection = line;
         currentTitle = getHeadingText(line) || line;
-        foundFirstSection = true;
         continue;
       }
 
@@ -218,7 +215,6 @@ const parsePdfContent = async (
         currentSection = line;
         currentSubsection = undefined;
         currentTitle = getHeadingText(line) || line;
-        foundFirstSection = true;
         continue;
       }
 

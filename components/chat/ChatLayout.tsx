@@ -43,12 +43,12 @@ export function ChatLayout() {
   const composerInputRef = useRef<HTMLTextAreaElement>(null);
 
   // Load initial conversations
-  const loadConversations = async () => {
+  const loadConversations = async (showLoading = false) => {
     try {
-      setIsLoadingConversations(true);
+      if (showLoading) setIsLoadingConversations(true);
       const data = await fetchConversations();
       setConversations(data);
-    } catch (err: any) {
+    } catch (err) {
       console.error("Failed to load conversations:", err);
       setError("Unable to load conversation history. Please refresh.");
     } finally {
@@ -57,7 +57,26 @@ export function ChatLayout() {
   };
 
   useEffect(() => {
-    loadConversations();
+    let ignore = false;
+
+    fetchConversations()
+      .then((data) => {
+        if (!ignore) {
+          setConversations(data);
+          setIsLoadingConversations(false);
+        }
+      })
+      .catch((err) => {
+        if (!ignore) {
+          console.error("Failed to load conversations:", err);
+          setError("Unable to load conversation history. Please refresh.");
+          setIsLoadingConversations(false);
+        }
+      });
+
+    return () => {
+      ignore = true;
+    };
   }, []);
 
   // Handle starting a fresh new chat
@@ -80,7 +99,7 @@ export function ChatLayout() {
       const detail = await fetchConversationDetail(conversationId);
       setActiveConversationId(detail.conversation.conversationId);
       setMessages(detail.messages);
-    } catch (err: any) {
+    } catch (err) {
       console.error("Failed to fetch conversation details:", err);
       setError("Unable to open this conversation.");
     } finally {
@@ -131,10 +150,10 @@ export function ChatLayout() {
 
       // Refresh sidebar conversation list
       loadConversations();
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Chat error:", err);
       setError(
-        err.message ||
+        (err as Error).message ||
           "Sorry, I couldn't process your question. Please try again.",
       );
     } finally {
@@ -177,7 +196,7 @@ export function ChatLayout() {
 
       setIsDeleteDialogOpen(false);
       setSelectedConversationForDelete(null);
-    } catch (err: any) {
+    } catch (err) {
       console.error("Failed to delete conversation:", err);
       setError("Unable to delete conversation. Please try again.");
     } finally {

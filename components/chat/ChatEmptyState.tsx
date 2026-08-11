@@ -61,7 +61,7 @@ export function ChatEmptyState({ onSelectPrompt }: ChatEmptyStateProps) {
                 </span>
               </div>
               <p className="text-sm font-medium text-slate-800 group-hover:text-primary transition-colors">
-                "{item.query}"
+                &quot;{item.query}&quot;
               </p>
             </div>
           </button>
